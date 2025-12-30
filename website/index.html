@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ファイルアップロード</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="upload-card">
+            <h1>📤 ファイルアップロード</h1>
+            <p class="subtitle">S3に直接ファイルをアップロードします</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="*/*">
+                <label for="fileInput" class="file-label">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <span class="upload-text">クリックしてファイルを選択</span>
+                    <span class="upload-hint">または、ファイルをドラッグ&ドロップ</span>
+                </label>
+            </div>
+            
+            <div id="fileInfo" class="file-info hidden">
+                <p><strong>選択されたファイル:</strong> <span id="fileName"></span></p>
+                <p><strong>サイズ:</strong> <span id="fileSize"></span></p>
+            </div>
+            
+            <button id="uploadButton" class="upload-button" disabled>
+                アップロード
+            </button>
+            
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText" class="progress-text">0%</p>
+            </div>
+            
+            <div id="message" class="message hidden"></div>
+        </div>
+    </div>
+    
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
